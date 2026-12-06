@@ -4,6 +4,13 @@
 
 </div>
 
+# 🚨 THE ARCHIVE HAS MOVED! 🚨
+
+##  [CLICK HERE TO VISIT THE NEW WEBSITE](https://strangeriscool.github.io/webarchiveios/)
+
+**This repository will no longer receive updates.** Please visit the new website for the latest versions.
+
+
 ## Credits
 Credits to all of the people who helped find these IPAs:
 
