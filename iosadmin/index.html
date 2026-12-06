@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <title>iOS Archive Admin</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">iOS</span><span>FORTNITE <b>ARCHIVE</b><small>ADMIN PANEL</small></span></a><span class="private-note">Private admin tool · changes commit to the archive repository</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Build archive</h1><p class="muted">Manage the iOS build records shown on the public archive.</p></div><div class="repo-chip"><span class="status-dot" id="connection-dot"></span><span id="connection-state">Not connected</span></div></section>
+
+    <section class="connect-panel panel" id="connect-panel">
+      <div><h2>Connect to GitHub</h2><p class="muted">Use a fine-grained personal access token with Contents read and write access to <code>Strangeriscool/iOS-Fortnite-builds</code>.</p></div>
+      <form id="connect-form"><label for="token">GitHub token</label><div class="connect-row"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required/><button class="primary" type="submit">Connect</button></div><small>Your token stays in this tab's memory and is never saved.</small></form>
+      <div class="notice" id="notice" role="status" hidden></div>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="stats-row"><div class="stat panel"><span>ARCHIVED BUILDS</span><strong id="build-total">0</strong></div><div class="stat panel"><span>CHAPTERS</span><strong id="chapter-total">0</strong></div><div class="stat panel"><span>BRANCH</span><strong id="branch-name">main</strong></div></div>
+      <section class="panel editor-panel">
+        <div class="section-title"><div><p class="eyebrow">BUILD RECORD</p><h2 id="form-title">Add a build</h2></div><button class="quiet" id="cancel-edit" type="button" hidden>Cancel edit</button></div>
+        <form id="build-form" class="build-form">
+          <input type="hidden" id="edit-index" value="" />
+          <label>File name<input id="build-name" required placeholder="Fortnite+Release-...ipa"/></label>
+          <label>Version<input id="build-version" required placeholder="10.40"/></label>
+          <label>Chapter<select id="build-chapter" required><option>Chapter 1</option><option>Chapter 2</option><option>Chapter 3</option><option>Chapter 4</option><option>Chapter 5</option><option>Chapter 6</option></select></label>
+          <label>Season<input id="build-season" required placeholder="Season 5"/></label>
+          <label>CL<input id="build-cl" placeholder="12345678"/></label>
+          <label>Event<input id="build-event" placeholder="No event"/></label>
+          <label class="full-width">Download URL<input id="build-url" type="url" required placeholder="https://…"/></label>
+          <div class="form-actions full-width"><button class="primary" id="save-build" type="submit">Add build</button><span class="muted" id="form-message"></span></div>
+        </form>
+      </section>
+      <section class="panel list-panel">
+        <div class="section-title list-title"><div><p class="eyebrow">CURRENT DATA</p><h2>Builds</h2></div><div class="list-actions"><input id="filter-builds" type="search" placeholder="Filter builds…"/><button class="quiet" id="reload-data" type="button">Reload</button><button class="primary" id="commit-changes" type="button">Commit changes</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Build</th><th>Chapter / Season</th><th>Event</th><th>CL</th><th>Actions</th></tr></thead><tbody id="build-rows"></tbody></table></div>
+        <div class="empty" id="empty-state" hidden>No builds found.</div>
+      </section>
+      <section class="panel site-content-panel">
+        <div class="section-title site-content-title"><div><p class="eyebrow">SITE CUSTOMIZATION</p><h2>Website content</h2><p class="muted">Edit words, links, and image paths used across the archive site.</p></div><div class="site-content-actions"><button class="quiet" id="restore-template" type="button">Restore template</button><button class="primary" id="save-site-content" type="button">Save site content</button></div></div>
+        <div id="site-content-groups"></div>
+        <p class="footer-note" id="site-content-status">Changes are drafts until saved to GitHub.</p>
+      </section>
+      <p class="footer-note">Saving creates a commit directly on the selected branch. Review the changes before committing.</p>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
