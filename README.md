@@ -2,7 +2,7 @@
 
 # 🏆Largest Fortnite iOS Archive🏆
 
-</div>  align="center">
+
 
 
 # 🚨 THE ARCHIVE HAS MOVED! 🚨
